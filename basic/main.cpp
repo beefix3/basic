@@ -60,6 +60,11 @@ double WorkNeuron(Neuron n, std::vector<double> input) {
 
 int main() {
 
+	int correct;
+	double h[2], delta[3], grad_w[3][2], grad_b[3];
+	double lr = 0.1;
+
+
 	std::vector<Neuron> neurons = LoadNeurons();
 	while (true) {
 		std::cout << "enter inputs\n";
@@ -69,13 +74,56 @@ int main() {
 		std::vector<double> inputs{ static_cast<double>(input1), static_cast<double>(input2) };
 		std::vector<double> hidden{ WorkNeuron(neurons[0], inputs), WorkNeuron(neurons[1], inputs) };
 
+		double out = WorkNeuron(neurons[2], hidden);
+		int pred = (out > 0.5) ? 1 : 0;
 
-		if (WorkNeuron(neurons[2], hidden) > 0.5) {
-			printf("1\n");
+		printf("%d\n", pred);
+
+		if (input1 == 1) {
+			if (input2 == 1) {
+				correct = 0;
+			}
+			else
+			{
+				correct = 1;
+			}
 		}
-		else
-		{
-			printf("0\n");
+		else if (input1 == 0) {
+			if (input2 == 0) {
+				correct = 0;
+			}
+			else
+			{
+				correct = 1;
+			}
 		}
+
+		h[0] = hidden[0], h[1] = hidden[1];
+
+		
+		delta[2] = (correct - out) * out * (1 - out);
+		grad_w[2][0] = delta[2] * h[0];
+		grad_w[2][1] = delta[2] * h[1];
+		grad_b[2] = delta[2];
+
+		for (int i = 0; i < 2; i++) {
+			delta[i] = (delta[2] * neurons[2].w[i]) * hidden[i] * (1 - hidden[i]);
+			grad_b[i] = delta[i];
+			for (int a = 0; a < 2; a++) {
+				grad_w[i][a] = delta[i] * inputs[a];
+			}
+		}
+		
+		neurons[2].w[0] += lr * grad_w[2][0];
+		neurons[2].w[1] += lr * grad_w[2][1];
+		neurons[2].b += lr * grad_b[2];
+		
+		for (int i = 0; i < 2; i++) {
+			neurons[i].b += lr * grad_b[i];
+			for (int a = 0; a < 2; a++) {
+				neurons[i].w[a] += lr * grad_w[i][a];
+			}
+		}
+
 	}
 }
