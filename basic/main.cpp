@@ -23,9 +23,9 @@ void SaveW(Neuron n, unsigned int number) {
 std::vector<Neuron> LoadNeurons()
 {
 	std::vector<Neuron> neurons;
-	neurons.reserve(4);
+	neurons.reserve(3);
 
-	for (int i = 0; i < 4;i++) {
+	for (int i = 0; i < 3;i++) {
 		std::string filepath = "../weight/neuron(" + std::to_string(i) + ").txt";
 		FILE* file = fopen(filepath.c_str(), "r");
 		if (file == NULL) {
@@ -70,7 +70,7 @@ int main() {
 		std::vector<double> hidden{ WorkNeuron(neurons[0], inputs), WorkNeuron(neurons[1], inputs) };
 
 
-		if (WorkNeuron(neurons[2], hidden) > WorkNeuron(neurons[3], hidden)) {
+		if (WorkNeuron(neurons[2], hidden) > 0.5) {
 			printf("1\n");
 		}
 		else
