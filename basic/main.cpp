@@ -16,8 +16,9 @@ struct Neuron
 
 void SaveW(Neuron n, unsigned int number) {
 
-	std::string filepath = "../weight/Neuron(" + std::to_string(number) + ").txt";
+	std::string filepath = "../weight2/Neuron(" + std::to_string(number) + ").txt";
 	FILE* file = fopen(filepath.c_str(), "w");
+	fprintf(file, "%lf %lf %lf", n.w[0], n.w[1], n.b);
 }
 
 std::vector<Neuron> LoadNeurons()
@@ -62,14 +63,17 @@ int main() {
 
 	int correct;
 	double h[2], delta[3], grad_w[3][2], grad_b[3];
-	double lr = 0.1;
+	double lr = 0.3;
 
 
 	std::vector<Neuron> neurons = LoadNeurons();
-	while (true) {
-		std::cout << "enter inputs\n";
-		int input1, input2;
-		std::cin >> input1 >> input2;
+	int O = 0;
+	while (O<20000) {
+		//std::cout << "enter inputs\n";
+		int input1 = rand()% 2, input2 = rand() % 2;
+		//std::cin >> input1 >> input2;
+		printf("%d %d\n", input1, input2);
+		
 
 		std::vector<double> inputs{ static_cast<double>(input1), static_cast<double>(input2) };
 		std::vector<double> hidden{ WorkNeuron(neurons[0], inputs), WorkNeuron(neurons[1], inputs) };
@@ -124,6 +128,19 @@ int main() {
 				neurons[i].w[a] += lr * grad_w[i][a];
 			}
 		}
-
+		printf("%lf ", neurons[0].w[0]);
+		printf("%lf ", neurons[0].w[1]);
+		printf("%lf\n", neurons[0].b);
+		printf("%lf ", neurons[1].w[0]);
+		printf("%lf ", neurons[1].w[1]);
+		printf("%lf\n", neurons[1].b);
+		printf("%lf ", neurons[2].w[0]);
+		printf("%lf ", neurons[2].w[1]);
+		printf("%lf\n", neurons[2].b);
+		O += 1;
+		printf("%d\n", O);
+	}
+	for (int i = 0; i < 3; i++) {
+		SaveW(neurons[i], i);
 	}
 }
